@@ -25,7 +25,7 @@
 #include <fstream>
 
 wstring buildTime = __DATE__ L" " __TIME__;		//构建时间
-wstring editionDate = L"20261019a";				//发布版本
+wstring editionDate = L"20270101a";				//发布版本
 
 wstring userid;									//用户ID
 wstring globalPath;								//程序根路径
@@ -975,6 +975,75 @@ int WINAPI wWinMain(HINSTANCE /*hInstance*/, HINSTANCE /*hPrevInstance*/, LPWSTR
 					ws.size.MatchType = SizeMatchTypeEnum::FullScreen;
 				}
 				windowUnionList[InterceptObjectEnum::SeewoDesktopDrawingFloating].windows.emplace_back(ws);
+			}
+		}
+		// XinchengBoardFloating
+		{
+			// 电子白板（鑫城OEM） 桌面画笔画布
+			{
+				WindowSearchStruct ws;
+				ws.interceptType = InterceptTypeEnum::Hide;
+				{
+					ws.windowTitle.enable = true;
+					ws.windowTitle.windowTitle = L"";
+				}
+				{
+					ws.className.enable = true;
+					ws.className.className = LR"(HwndWrapper\[ElectronicNote;;[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\])";
+				}
+				{
+					ws.style.enable = true;
+					ws.style.style = WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_SYSMENU;
+				}
+				{
+					ws.processName.enable = true;
+					ws.processName.processName = L"ElectronicNote.exe";
+				}
+				{
+					ws.size.enable = true;
+					ws.size.MatchType = SizeMatchTypeEnum::FullScreen;
+				}
+				{
+					// 桌面画笔进程包含此启动标记，用于区分板中板窗口。
+					ws.processCommandLine.enable = true;
+					ws.processCommandLine.pattern = L"--StartupSession";
+					ws.processCommandLine.matchType = CommandLineMatchTypeEnum::Contains;
+				}
+				windowUnionList[InterceptObjectEnum::XinchengBoardFloating].windows.emplace_back(ws);
+			}
+			// 电子白板（鑫城OEM） 桌面画笔悬浮窗
+			{
+				WindowSearchStruct ws;
+				ws.interceptType = InterceptTypeEnum::Hide;
+				{
+					ws.windowTitle.enable = true;
+					ws.windowTitle.windowTitle = L"";
+				}
+				{
+					ws.className.enable = true;
+					ws.className.className = LR"(HwndWrapper\[ElectronicNote;;[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\])";
+				}
+				{
+					ws.style.enable = true;
+					ws.style.style = WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_SYSMENU;
+				}
+				{
+					ws.processName.enable = true;
+					ws.processName.processName = L"ElectronicNote.exe";
+				}
+				{
+					ws.size.enable = true;
+					ws.size.MatchType = SizeMatchTypeEnum::Scale;
+					ws.size.width = 550;
+					ws.size.height = 200;
+				}
+				{
+					// 桌面画笔进程包含此启动标记，用于区分板中板窗口。
+					ws.processCommandLine.enable = true;
+					ws.processCommandLine.pattern = L"--StartupSession";
+					ws.processCommandLine.matchType = CommandLineMatchTypeEnum::Contains;
+				}
+				windowUnionList[InterceptObjectEnum::XinchengBoardFloating].windows.emplace_back(ws);
 			}
 		}
 	}

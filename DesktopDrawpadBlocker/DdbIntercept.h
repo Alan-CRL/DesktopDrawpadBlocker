@@ -85,6 +85,7 @@ enum class InterceptObjectEnum : int
 	Iclass30Floating,
 	SeewoDesktopSideBarFloating,
 	SeewoDesktopDrawingFloating,
+	XinchengBoardFloating,
 };
 // 拦截窗口特征
 struct WindowSearchStruct
