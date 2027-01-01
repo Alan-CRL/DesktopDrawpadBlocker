@@ -44,6 +44,7 @@ DDB 使用 GPLv3 开源协议，可以作为您的软件的插件，您的软件
 | C30智能教学 桌面画笔悬浮窗（包括PPT控件） | `Iclass30Floating` | 自动恢复和窗口追踪 | 需要DDB管理员 | 1.3.1460.0 |
 | 希沃桌面 侧栏悬浮窗 | `SeewoDesktopSideBarFloating` || 需要DDB管理员; 1.0/2.0/2.5/3.0 普教版/高教版 通用 | S.6.0.3.63; 1.0.0.63; 7.0.0.25; 8.1.0.49 |
 | 希沃桌面 桌面画笔悬浮窗 | `SeewoDesktopDrawingFloating` || 需要DDB管理员; 1.0/2.0/2.5/3.0 普教版/高教版 通用 | S.6.0.3.63; 1.0.0.63; 7.0.0.25; 8.1.0.49 |
+| 电子白板（鑫城OEM） 桌面画笔悬浮窗 | `XinchengBoardFloating` || 鑫城 OEM 版希沃白板5，规则对齐希沃白板5 | |
 
 如果有新的拦截需求，请添加 Issues。  
 
@@ -64,7 +65,7 @@ DDB 使用 GPLv3 开源协议，可以作为您的软件的插件，您的软件
 
 ```json
 {
-	"Edition" : "20260205a",
+	"Edition" : "20270101a",
 	"Intercept" : 
 	{
 		"AiClassFloating" : true,
@@ -83,6 +84,7 @@ DDB 使用 GPLv3 开源协议，可以作为您的软件的插件，您的软件
 		"SeewoWhiteboard3Floating" : true,
 		"SeewoWhiteboard5CFloating" : true,
 		"SeewoWhiteboard5Floating" : true,
+		"XinchengBoardFloating" : true,
 		"YiouBoardFloating" : true
 	},
 	"Mode" : 

@@ -310,6 +310,10 @@ bool DdbReadSetting()
 			{
 				windowUnionList[InterceptObjectEnum::SeewoDesktopDrawingFloating].enable = updateVal["Intercept"]["SeewoDesktopDrawingFloating"].asBool();
 			}
+			if (updateVal["Intercept"].isMember("XinchengBoardFloating") && updateVal["Intercept"]["XinchengBoardFloating"].isBool())
+			{
+				windowUnionList[InterceptObjectEnum::XinchengBoardFloating].enable = updateVal["Intercept"]["XinchengBoardFloating"].asBool();
+			}
 		}
 	}
 	else return false;
@@ -345,6 +349,7 @@ bool DdbWriteSetting(bool close)
 		updateVal["Intercept"]["Iclass30Floating"] = Json::Value(windowUnionList[InterceptObjectEnum::Iclass30Floating].enable);
 		updateVal["Intercept"]["SeewoDesktopSideBarFloating"] = Json::Value(windowUnionList[InterceptObjectEnum::SeewoDesktopSideBarFloating].enable);
 		updateVal["Intercept"]["SeewoDesktopDrawingFloating"] = Json::Value(windowUnionList[InterceptObjectEnum::SeewoDesktopDrawingFloating].enable);
+		updateVal["Intercept"]["XinchengBoardFloating"] = Json::Value(windowUnionList[InterceptObjectEnum::XinchengBoardFloating].enable);
 
 		updateVal["~ConfigurationChange"] = Json::Value(false);
 		updateVal["~KeepOpen"] = Json::Value(!close);
